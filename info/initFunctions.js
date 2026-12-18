@@ -186,7 +186,7 @@ async function updatePets() {
 async function deprivePets(myPet, userId) {
 
   const shield = await hasArtifact(userId, 'impenetrableshield')
-  const autofeeder = await db.get(message.author.id+'.autofeeder');
+  const autofeeder = await db.get(userId+'.autofeeder');
 
   if (getRandomInt(3) + 1 === 3 && !autofeeder) {
     if (myPet.hunger - 1 < 0) {
