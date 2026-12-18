@@ -35,6 +35,7 @@ async function buy(message, args, bot, client) {
     const riggedBought = await db.get(`${message.author.id}.slotMachine`)
     const fishBought = await db.get(`${message.author.id}.fish`)
     const avacadoBought = await db.get(`${message.author.id}.avacado`)
+    const feederBought = await db.get(`${message.author.id}.autofeeder`)
     const verified = await db.get(`${message.author.id}.mc`)
     const hasPet = await db.get(`${message.author.id}.pet`)
     let quantity = args[0]
@@ -50,6 +51,7 @@ async function buy(message, args, bot, client) {
     if (me.value === 'rigged' && riggedBought) {return}
     if (me.value === 'fish' && fishBought) {return}
     if (me.value === 'avacado' && avacadoBought) {return}
+    if (me.value === 'autofeeder' && (feederBought || !hasPet)) {return}
     if (me.value === 'pet' && hasPet) {return}
     if (me.value === 'name' && !message.member.guild.roles.cache.find(role => role.name === "Minecraft Participant")) {return}
     if (me.value === 'head' && !verified) {return}
@@ -216,6 +218,17 @@ case 'avacado':
     message.reply({ content: '**<:AgnabotCheck:1153525610665214094> ||** congrats here is your avacado', files: [ './images/avacado.png' ] })
     await db.set(message.author.id+'.avacado', true);
     await db.set(message.author.id+'.a', parseInt(parseInt(curbal) - 100000));
+    
+      } else {
+    message.reply('**<:AgnabotX:1153460434691698719> ||** no money Bitch')
+    }
+break;
+
+case 'autofeeder':
+    if (curbal > 100000) {
+    message.reply({ content: '**<:AgnabotCheck:1153525610665214094> ||** wow your pet will not be hungry GREAT!!!' })
+    await db.set(message.author.id+'.autofeeder', true);
+    await db.sub(message.author.id+'.a', 100000);
     
       } else {
     message.reply('**<:AgnabotX:1153460434691698719> ||** no money Bitch')

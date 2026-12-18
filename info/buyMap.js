@@ -25,6 +25,7 @@ const buyArray =
 { label: 'Rigged slot machine', description: '5,000 AGNABUCKS \n(increases the chance of you winning in double or nothing to 60%)', value: 'rigged', emoji: '🎰' },
 { label: 'Child labor', description: '[money] AGNABUCKS \n(one agnabuck every 5 minuto per level)', value: 'child', emoji: '🚸' }, 
 { label: 'Avacado', description: '100,000 AGNABUCKS (literally just an avacado)', value: 'avacado', emoji: '1155948289305362542' },
+{ label: 'Pet autofeeder', description: '100,000 AGNABUCKS \n()', value: 'autofeeder', emoji: '1180752541097668708' },
 ]
 
 for (const currentItem of Object.values(listOfItems)) {
